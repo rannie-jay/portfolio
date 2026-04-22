@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rannie Jay Butial — Email Copywriter</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #fafaf8;
+  --ink: #1c1c1a;
+  --mid: #4a4a47;
+  --muted: #9a9a95;
+  --line: #e2e2de;
+  --accent: #1c1c1a;
+  --white: #ffffff;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Lora', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── LAYOUT ── */
+.wrap { max-width: 640px; margin: 0 auto; padding: 0 24px; }
+
+/* ── HEADER ── */
+header {
+  padding: 64px 0 48px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mono { font-family: 'DM Mono', monospace; }
+
+header .label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+  display: block;
+}
+
+header h1 {
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+header p {
+  font-size: 15px;
+  color: var(--mid);
+  max-width: 480px;
+  line-height: 1.75;
+  font-style: italic;
+}
+
+.contact-row {
+  margin-top: 24px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.contact-row a, .contact-row span {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color .15s;
+}
+
+.contact-row a:hover { color: var(--ink); }
+
+/* ── NOTE ── */
+.note-section {
+  padding: 48px 0 0;
+}
+
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.note-box {
+  border-left: 2px solid var(--ink);
+  padding-left: 20px;
+}
+
+.note-box p {
+  font-size: 15px;
+  color: var(--mid);
+  line-height: 1.85;
+  font-style: italic;
+}
+
+/* ── NAV TABS ── */
+.tab-nav {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--line);
+  margin-top: 56px;
+  margin-bottom: 0;
+  overflow-x: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.tab-nav::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 12px 0;
+  margin-right: 28px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .15s, border-color .15s;
+}
+
+.tab-btn:hover { color: var(--ink); }
+.tab-btn.active { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* ── EMAIL SECTIONS ── */
+.email-panel { display: none; padding: 48px 0 80px; }
+.email-panel.active { display: block; }
+
+/* subject line */
+.subject-line {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.subject-text {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+  margin-bottom: 36px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* body */
+.email-body p {
+  font-size: 15.5px;
+  color: var(--mid);
+  line-height: 1.85;
+  margin-bottom: 22px;
+}
+
+.email-body p:last-child { margin-bottom: 0; }
+
+.email-body strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* CTA */
+.cta-wrap {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.cta-wrap p {
+  font-size: 15px;
+  color: var(--mid);
+  font-style: italic;
+  margin-bottom: 16px;
+  line-height: 1.75;
+}
+
+.cta-btn {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--white);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  text-decoration: none;
+  transition: opacity .15s;
+}
+
+.cta-btn:hover { opacity: .75; }
+
+/* signature */
+.sig {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.sig p {
+  font-size: 14px;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+.sig .ps {
+  margin-top: 10px;
+  font-size: 13.5px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 32px 0 48px;
+}
+
+footer p {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 480px) {
+  header { padding: 40px 0 32px; }
+  .tab-btn { margin-right: 18px; font-size: 10px; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
+    <span class="label">Email Copywriter · Portfolio</span>
+    <h1>Rannie Jay Butial</h1>
+    <p>Direct response email copywriter. I write copy that triggers emotion, builds curiosity, and moves readers to act.</p>
+    <div class="contact-row">
+      <span>Tabaco City, Philippines</span>
+      <a href="mailto:ranniejay.butial@gmail.com">ranniejay.butial@gmail.com</a>
+      <span>Open to Remote</span>
+    </div>
+  </header>
+
+  <!-- NOTE -->
+  <section class="note-section">
+    <span class="section-label">About These Samples</span>
+    <div class="note-box">
+      <p>These three emails are spec samples I created to demonstrate my direct-response email copywriting skills. I chose the financial publishing niche because it demands the highest standard of persuasive writing — readers are skeptical, the stakes feel real, and every word has to earn its place. If I can write copy that moves a cautious investor to click, I can write copy that converts in any niche. These samples reflect my ability to write across different angles and emotional triggers — fear, curiosity, and opportunity — within the same industry. I'm equally comfortable applying these frameworks to eCommerce, health, coaching, info products, or any other market.</p>
+    </div>
+  </section>
+
+  <!-- TABS -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" onclick="show(0, this)">01 — The Warning</button>
+    <button class="tab-btn" onclick="show(1, this)">02 — The Secret</button>
+    <button class="tab-btn" onclick="show(2, this)">03 — The Opportunity</button>
+  </nav>
+
+  <!-- EMAIL 1 -->
+  <div class="email-panel active" id="p0">
+    <span class="subject-line">Subject Line</span>
+    <div class="subject-text">The stocks your broker calls "safe" are the ones that will hurt you first</div>
+
+    <div class="email-body">
+      <p>The market isn't fine.</p>
+      <p>Every anchor is smiling.</p>
+      <p>Every analyst is calm.</p>
+      <p>But for months, I've been watching a quiet deterioration in three specific corners of the market — and right now, millions of investors are sitting directly in its path without knowing it.</p>
+      <p>The stocks at risk aren't the speculative ones.</p>
+      <p>They're <strong>the blue chips. The dividend darlings.</strong></p>
+      <p>The ones everyone owns because they're supposed to be "safe."</p>
+      <p>I've seen this pattern before.</p>
+      <p>The last time it looked like this was 2008.</p>
+      <p>But the trigger this time is completely different — and almost no one is paying attention.</p>
+      <p>I put together a 7-minute briefing.</p>
+      <p>Which 3 stocks to exit. How to reposition. And how to come out the other side stronger.</p>
+      <div class="cta-wrap">
+        <a href="#" class="cta-btn">Read the Briefing Now →</a>
+      </div>
+      <div class="sig">
+        <p>— Porter Stansberry<br>Founder, Stansberry Research</p>
+        <p class="ps">P.S. — I don't send urgent briefings often. When I do, I mean it.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMAIL 2 -->
+  <div class="email-panel" id="p1">
+    <span class="subject-line">Subject Line</span>
+    <div class="subject-text">My neighbor retired at 57. Here's the only thing he ever talks about.</div>
+
+    <div class="email-body">
+      <p>My neighbor doesn't look rich.</p>
+      <p>Beat-up Honda.</p>
+      <p>Mows his own lawn.</p>
+      <p>Buys store-brand cereal.</p>
+      <p>Three years ago, he quietly retired at 57.</p>
+      <p>Last summer, I asked him how.</p>
+      <p><strong>"I found one thing," he said. "I just kept doing it."</strong></p>
+      <p>It wasn't crypto.</p>
+      <p>It wasn't options.</p>
+      <p>It was something so simple I genuinely wondered why nobody teaches it in school.</p>
+      <p>A method quietly wealthy Americans have used for decades — pulling consistent, predictable income from stocks they already own.</p>
+      <p><strong>Not by selling. Not by speculating.</strong></p>
+      <p>Just by knowing one thing most people never figure out.</p>
+      <p>Wall Street won't tell you this.</p>
+      <p>It doesn't benefit them.</p>
+      <p>This week I'm releasing a full plain-English breakdown.</p>
+      <p>Including the one stock I'd start with today.</p>
+      <div class="cta-wrap">
+        <a href="#" class="cta-btn">Show Me the Method →</a>
+      </div>
+      <div class="sig">
+        <p>— Dr. David Eifrig<br>Stansberry Research</p>
+        <p class="ps">P.S. — My neighbor isn't special. He just found this early enough to act. You still can.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMAIL 3 -->
+  <div class="email-panel" id="p2">
+    <span class="subject-line">Subject Line</span>
+    <div class="subject-text">Everyone else is panicking. Here's why I'm not.</div>
+
+    <div class="email-body">
+      <p>The headlines are ugly.</p>
+      <p>I won't pretend otherwise.</p>
+      <p>But <strong>I haven't been this excited about the market in over a decade.</strong></p>
+      <p>In March 2009 — when everything felt like it was ending — a small group of investors did something that looked insane.</p>
+      <p>They bought.</p>
+      <p>Not recklessly.</p>
+      <p>They followed a specific set of criteria that told them the gap between what stocks were worth and what they were selling for had become too wide to ignore.</p>
+      <p>Those investors built generational wealth over the next five years.</p>
+      <p>I'm seeing those same signals right now.</p>
+      <p>Same setup. Same gap. Same panic.</p>
+      <p>Creating the same rare window that almost nobody recognizes until it's gone.</p>
+      <p>I've identified <strong>4 specific stocks</strong> that meet every criteria we look for in a moment like this.</p>
+      <p>No pitch.</p>
+      <p>Just the research — before this closes.</p>
+      <div class="cta-wrap">
+        <a href="#" class="cta-btn">See the 4 Stocks Now →</a>
+      </div>
+      <div class="sig">
+        <p>— Porter Stansberry<br>Founder, Stansberry Research</p>
+        <p class="ps">P.S. — The investors who built real wealth all did one thing: they bought when everyone else was too scared. This is one of those moments.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Rannie Jay Butial · Email Copywriter · ranniejay.butial@gmail.com</p>
+    <p>Trained at Kyle Milligan's Copy Squad · Spec work only · Not affiliated with Stansberry Research</p>
+  </footer>
+
+</div>
+
+<script>
+function show(i, btn) {
+  document.querySelectorAll('.email-panel').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('p' + i).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: document.querySelector('.tab-nav').offsetTop - 20, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
